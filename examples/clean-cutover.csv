@@ -1,0 +1,12 @@
+id,phase,task,owner,planned_start,duration_min,depends_on,criticality,status,evidence,point_of_no_return
+C-01,pre_go_live,Freeze checkout code and tag release,Amara Osei,2027-02-13T18:00,30,,blocking,done,Release tag harbour-1.0 recorded in change log,no
+C-02,pre_go_live,Back up orders database and test restore,Daniel Reyes,2027-02-13T18:30,45,,blocking,done,Restore test passed on staging copy,no
+C-03,pre_go_live,Confirm support rota for hypercare weekend,Sofia Marchetti,2027-02-13T19:00,20,,major,done,Rota published to team calendar,no
+C-04,pre_go_live,Send customer maintenance notice,Sofia Marchetti,2027-02-13T19:30,15,C-01,major,done,Notice sent to mailing list,no
+C-05,cutover,Put storefront into maintenance mode,Amara Osei,2027-02-13T22:00,10,C-01,blocking,not_started,,no
+C-06,cutover,Migrate orders to new checkout schema,Daniel Reyes,2027-02-13T22:10,60,C-02;C-05,blocking,not_started,,yes
+C-07,cutover,Reconcile migrated order count and totals,Daniel Reyes,2027-02-13T23:10,30,C-06,blocking,not_started,,no
+C-08,cutover,Run smoke tests on live checkout,Amara Osei,2027-02-13T23:40,30,C-07,blocking,not_started,,no
+C-09,cutover,Reopen storefront to customers,Sofia Marchetti,2027-02-14T00:10,10,C-08,blocking,not_started,,no
+C-10,post_go_live,Watch error rate and first real orders,Amara Osei,2027-02-14T00:20,60,C-09,major,not_started,,no
+C-11,post_go_live,Send go-live confirmation to stakeholders,Sofia Marchetti,2027-02-14T01:30,15,C-10,minor,not_started,,no
